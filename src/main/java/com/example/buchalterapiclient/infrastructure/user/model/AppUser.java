@@ -1,4 +1,4 @@
-package com.example.buchalterapiclient.user;
+package com.example.buchalterapiclient.infrastructure.user.model;
 
 import java.time.Instant;
 import java.util.List;
@@ -18,9 +18,6 @@ public class AppUser {
   private String password;
   private List<String> roles;
   private Instant createdAt;
-
-  public AppUser() {
-  }
 
   public AppUser(String email, String displayName, String password, List<String> roles, Instant createdAt) {
     this.email = email;
