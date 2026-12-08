@@ -1,9 +1,11 @@
-package com.example.buchalterapiclient.auth.config.security;
+package com.example.buchalterapiclient.app.auth.security;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -19,16 +21,12 @@ class Base64PasswordAuthenticationFilter extends UsernamePasswordAuthenticationF
   }
 
   @Override
-  public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response)
+  public @NonNull Authentication attemptAuthentication(
+      @NonNull HttpServletRequest request, @NonNull HttpServletResponse response)
       throws AuthenticationException {
     String email = obtainUsername(request);
     String encodedPassword = obtainPassword(request);
     String password = decodePassword(encodedPassword);
-    StringBuilder builder = new StringBuilder();
-    builder.append("LOGIN ATTEMPT FOR:\n");
-    builder.append("email:");
-    builder.append(email + "\n");
-    System.out.println(builder.toString());
 
     UsernamePasswordAuthenticationToken authenticationRequest =
         UsernamePasswordAuthenticationToken.unauthenticated(email, password);
@@ -37,7 +35,7 @@ class Base64PasswordAuthenticationFilter extends UsernamePasswordAuthenticationF
     return getAuthenticationManager().authenticate(authenticationRequest);
   }
 
-  private String decodePassword(String encodedPassword) {
+  private static String decodePassword(@Nullable String encodedPassword) {
     if (encodedPassword == null) {
       return "";
     }

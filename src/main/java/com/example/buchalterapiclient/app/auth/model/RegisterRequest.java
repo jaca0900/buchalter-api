@@ -1,9 +1,8 @@
-package com.example.buchalterapiclient.auth;
+package com.example.buchalterapiclient.app.auth.model;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import org.springframework.data.mongodb.core.mapping.Encrypted;
 
 public record RegisterRequest(
     @NotBlank @Email String email,

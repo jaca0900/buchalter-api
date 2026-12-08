@@ -1,5 +1,9 @@
-package com.example.buchalterapiclient.auth;
+package com.example.buchalterapiclient.app.auth;
 
+import com.example.buchalterapiclient.app.auth.model.EmailAlreadyRegisteredException;
+import com.example.buchalterapiclient.app.auth.model.RegisterRequest;
+import com.example.buchalterapiclient.business.auth.AuthService;
+import com.example.buchalterapiclient.app.user.UserResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

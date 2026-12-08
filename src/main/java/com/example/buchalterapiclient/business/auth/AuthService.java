@@ -1,7 +1,10 @@
-package com.example.buchalterapiclient.auth;
+package com.example.buchalterapiclient.business.auth;
 
-import com.example.buchalterapiclient.user.AppUser;
-import com.example.buchalterapiclient.user.AppUserRepository;
+import com.example.buchalterapiclient.app.auth.model.EmailAlreadyRegisteredException;
+import com.example.buchalterapiclient.app.auth.model.RegisterRequest;
+import com.example.buchalterapiclient.app.user.UserResponse;
+import com.example.buchalterapiclient.infrastructure.user.model.AppUser;
+import com.example.buchalterapiclient.infrastructure.user.repository.AppUserRepository;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;

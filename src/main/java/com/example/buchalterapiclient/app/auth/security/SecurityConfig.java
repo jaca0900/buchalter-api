@@ -1,4 +1,4 @@
-package com.example.buchalterapiclient.auth.config.security;
+package com.example.buchalterapiclient.app.auth.security;
 
 import java.util.Arrays;
 import java.util.List;
@@ -12,7 +12,11 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.session.ChangeSessionIdAuthenticationStrategy;
+import org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -25,8 +29,13 @@ public class SecurityConfig {
   SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationConfiguration authenticationConfiguration)
       throws Exception {
     AuthenticationManager authenticationManager = authenticationConfiguration.getAuthenticationManager();
+    CookieCsrfTokenRepository csrfTokens = CookieCsrfTokenRepository.withHttpOnlyFalse();
     Base64PasswordAuthenticationFilter loginFilter = new Base64PasswordAuthenticationFilter();
     loginFilter.setAuthenticationManager(authenticationManager);
+    loginFilter.setSecurityContextRepository(new HttpSessionSecurityContextRepository());
+    loginFilter.setSessionAuthenticationStrategy(new CompositeSessionAuthenticationStrategy(List.of(
+        new ChangeSessionIdAuthenticationStrategy(),
+        new CsrfAuthenticationStrategy(csrfTokens))));
     loginFilter.setAuthenticationSuccessHandler((request, response, authentication) -> response.setStatus(200));
     loginFilter.setAuthenticationFailureHandler((request, response, exception) -> response.setStatus(401));
 
@@ -34,7 +43,7 @@ public class SecurityConfig {
         .cors(Customizer.withDefaults())
         .csrf(csrf -> csrf
             .ignoringRequestMatchers("/api/public/**", "/api/login", "/api/login/")
-            .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+            .csrfTokenRepository(csrfTokens)
         )
         .authorizeHttpRequests(auth -> auth
             .requestMatchers("/api/public/**").permitAll()
